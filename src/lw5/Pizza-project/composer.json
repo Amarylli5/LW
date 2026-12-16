@@ -1,0 +1,13 @@
+{
+    "name": "yourname/pizza-project",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../Pizza-lib"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "yourname/pizza-lib": "@dev"
+    }
+}

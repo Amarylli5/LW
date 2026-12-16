@@ -1,0 +1,13 @@
+{
+    "name": "yourname/car-project",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../Car-lib"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "yourname/car-lib": "@dev"
+    }
+}
