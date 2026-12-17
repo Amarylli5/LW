@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Каталог фильмов{% endblock %}</title>
+        <style>
+            body { font-family: sans-serif; margin: 2rem; }
+            nav a { margin-right: 1rem; }
+            table { border-collapse: collapse; }
+            th, td { border: 1px solid #ccc; padding: 0.5rem 1rem; }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="{{ path('movie_index') }}">Список фильмов</a>
+            <a href="{{ path('movie_random') }}">Случайный фильм</a>
+        </nav>
+        <hr>
+        {% block body %}{% endblock %}
+    </body>
+</html>

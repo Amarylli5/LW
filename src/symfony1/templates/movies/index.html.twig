@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Список фильмов{% endblock %}
+
+{% block body %}
+    <h1>Каталог фильмов</h1>
+    <table>
+        <tr>
+            <th>Название</th>
+            <th>Год</th>
+            <th></th>
+        </tr>
+        {% for movie in movies %}
+            <tr>
+                <td>{{ movie.title }}</td>
+                <td>{{ movie.year }}</td>
+                <td><a href="{{ path('movie_show', {id: movie.id}) }}">Подробнее</a></td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
