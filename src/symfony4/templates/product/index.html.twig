@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Товары{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Все товары</h1>
+        <a class="btn btn-success" href="{{ path('app_product_new') }}">Добавить товар</a>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Цена</th>
+                <th>Вес, кг</th>
+                <th>Склад</th>
+                <th>Адрес склада</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td>{{ product.price|number_format(2, ',', ' ') }} ₽</td>
+                <td>{{ product.weight|number_format(3, ',', ' ') }}</td>
+                <td>{{ product.warehouse.name }}</td>
+                <td>{{ product.warehouse.address }}</td>
+                <td>
+                    <a class="btn btn-sm btn-info" href="{{ path('app_product_show', {'id': product.id}) }}">Просмотр</a>
+                    <a class="btn btn-sm btn-primary" href="{{ path('app_product_edit', {'id': product.id}) }}">Изменить</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">Товаров пока нет</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

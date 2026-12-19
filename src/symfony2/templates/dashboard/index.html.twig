@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Книжный магазин</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        table { border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid #999; padding: 6px 12px; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Книжный магазин</h1>
+
+    <h2>Покупатели и количество заказов</h2>
+    <table>
+        <tr><th>Имя</th><th>Почта</th><th>Заказов</th></tr>
+        {% for c in customers %}
+            <tr><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ c.orders_count }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>Сумма каждого заказа</h2>
+    <table>
+        <tr><th>№ заказа</th><th>Покупатель</th><th>Сумма, руб.</th></tr>
+        {% for o in orders %}
+            <tr><td>{{ o.id }}</td><td>{{ o.name }}</td><td>{{ o.total|number_format(2, ',', ' ') }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>Топ-3 клиента</h2>
+    <table>
+        <tr><th>Имя</th><th>Почта</th><th>Потратил, руб.</th></tr>
+        {% for t in top %}
+            <tr><td>{{ t.name }}</td><td>{{ t.email }}</td><td>{{ t.total|number_format(2, ',', ' ') }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>Средняя сумма заказа</h2>
+    <p>{{ average|number_format(2, ',', ' ') }} руб.</p>
+
+    <h2>Самая дорогая книга</h2>
+    {% if book %}
+        <p>{{ book.title }} — {{ book.price|number_format(2, ',', ' ') }} руб.</p>
+    {% endif %}
+</body>
+</html>

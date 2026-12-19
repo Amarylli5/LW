@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Склады{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Все склады</h1>
+        <a class="btn btn-success" href="{{ path('app_warehouse_new') }}">Добавить склад</a>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Название</th>
+                <th>Адрес</th>
+                <th>Количество товаров</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+            {% set warehouse = row[0] %}
+            <tr>
+                <td>{{ warehouse.id }}</td>
+                <td>{{ warehouse.name }}</td>
+                <td>{{ warehouse.address }}</td>
+                <td><span class="badge bg-primary">{{ row.productsCount }}</span></td>
+                <td>
+                    <a class="btn btn-sm btn-info" href="{{ path('app_warehouse_show', {'id': warehouse.id}) }}">Просмотр</a>
+                    <a class="btn btn-sm btn-primary" href="{{ path('app_warehouse_edit', {'id': warehouse.id}) }}">Изменить</a>
+                    <a class="btn btn-sm btn-success" href="{{ path('app_product_new', {'warehouse': warehouse.id}) }}">Добавить товар</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">Складов пока нет</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

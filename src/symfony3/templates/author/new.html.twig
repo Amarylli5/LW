@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Новый автор{% endblock %}
+
+{% block body %}
+    <h1>Новый автор</h1>
+
+    {{ include('author/_form.html.twig') }}
+
+    <a class="btn btn-secondary" href="{{ path('app_author_index') }}">Назад к списку</a>
+{% endblock %}

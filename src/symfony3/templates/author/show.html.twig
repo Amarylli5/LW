@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Автор{% endblock %}
+
+{% block body %}
+    <h1>{{ author.name }}</h1>
+
+    <h4 class="mt-4">Книги автора</h4>
+    <ul>
+        {% for book in author.books %}
+            <li><a href="{{ path('app_book_show', {'id': book.id}) }}">{{ book.title }}</a></li>
+        {% else %}
+            <li>Книг пока нет</li>
+        {% endfor %}
+    </ul>
+
+    <a class="btn btn-secondary" href="{{ path('app_author_index') }}">К списку</a>
+    <a class="btn btn-primary" href="{{ path('app_author_edit', {'id': author.id}) }}">Редактировать</a>
+    {{ include('author/_delete_form.html.twig') }}
+{% endblock %}

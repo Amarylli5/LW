@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Склад{% endblock %}
+
+{% block body %}
+    <h1>{{ warehouse.name }}</h1>
+    <p>{{ warehouse.address }}</p>
+
+    <h4 class="mt-4">Товары на складе ({{ warehouse.products|length }})</h4>
+    <ul>
+        {% for product in warehouse.products %}
+            <li>
+                <a href="{{ path('app_product_show', {'id': product.id}) }}">{{ product.name }}</a>
+                — {{ product.price|number_format(2, ',', ' ') }} ₽
+            </li>
+        {% else %}
+            <li>Товаров нет</li>
+        {% endfor %}
+    </ul>
+
+    <a class="btn btn-secondary" href="{{ path('app_warehouse_index') }}">К списку</a>
+    <a class="btn btn-success" href="{{ path('app_product_new', {'warehouse': warehouse.id}) }}">Добавить товар</a>
+    <a class="btn btn-primary" href="{{ path('app_warehouse_edit', {'id': warehouse.id}) }}">Редактировать</a>
+    {{ include('warehouse/_delete_form.html.twig') }}
+{% endblock %}

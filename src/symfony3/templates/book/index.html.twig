@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Book index{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Книги</h1>
+    <a class="btn btn-success" href="{{ path('app_book_new') }}">Добавить книгу</a>
+</div>
+    <h1>Book index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+    <th>Id</th><th>Обложка</th><th>Название</th><th>ISBN</th><th>Год</th><th>Автор</th><th>Категория</th><th>Теги</th><th>Действия</th>
+</tr>
+        </thead>
+        <tbody>
+        {% for book in books %}
+    <tr>
+        <td>{{ book.id }}</td>
+        <td>
+            {% if book.cover %}
+                <img src="{{ asset('uploads/covers/' ~ book.cover) }}" width="60" alt="">
+            {% endif %}
+        </td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.isbn }}</td>
+        <td>{{ book.year }}</td>
+        <td>{{ book.author.name }}</td>
+        <td>{{ book.category.name }}</td>
+        <td>
+            {% for tag in book.tags %}
+                <span class="badge bg-secondary">{{ tag.name }}</span>
+            {% endfor %}
+        </td>
+        <td>
+            <a href="{{ path('app_book_show', {'id': book.id}) }}">Просмотр</a>
+            <a href="{{ path('app_book_edit', {'id': book.id}) }}">Изменить</a>
+        </td>
+    </tr>
+{% else %}
+    <tr><td colspan="9">Книг пока нет</td></tr>
+{% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_book_new') }}">Create new</a>
+{% endblock %}
